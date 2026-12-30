@@ -1,0 +1,49 @@
+name: Criar aplicativos do Eclipse
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  export:
+    name: Exportar ${{ matrix.label }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - preset: "Android arm64"
+            label: "Android APK"
+            artifact: "Eclipse-Android-APK"
+            debug: "true"
+          - preset: "Windows Desktop"
+            label: "Windows"
+            artifact: "Eclipse-Windows"
+            debug: "false"
+
+    steps:
+      - name: Baixar o projeto
+        uses: actions/checkout@v4
+
+      - name: Importar e exportar com Godot 4.8
+        id: build
+        uses: mlm-games/godot-build-action@v1.3.1
+        with:
+          EXPORT_PRESET_NAME: ${{ matrix.preset }}
+          GODOT_VER: "4.8-stable"
+          DEBUG_MODE: ${{ matrix.debug }}
+          EXPORT_DIR: builds
+          IMPORT_TIMEOUT: "30"
+          VERBOSE_IMPORT: "true"
+
+      - name: Guardar o aplicativo pronto
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.artifact }}
+          path: ${{ steps.build.outputs.build }}
+          if-no-files-found: error
+          retention-days: 14
