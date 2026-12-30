@@ -1,23 +1,28 @@
-# Eclipse — Reino das Profundezas
+# ECLIPSE: O Último Foco
 
-**Eclipse é um projeto de jogo nativo 3D**, feito na Godot 4.8. A versão principal não é um site nem depende de navegador.
+<p align="center">
+  <img src="icon.svg" alt="Símbolo do Eclipse" width="180">
+</p>
 
-O projeto gera dois aplicativos separados:
-- **Android:** APK arm64 para instalar e testar em celulares compatíveis.
-- **Windows:** executável para PC 64 bits.
+**ECLIPSE: O Último Foco** é uma aventura original de plataforma e exploração 3D, feita na Godot 4.8. O projeto é nativo: não depende de navegador.
 
-## O jogo
+O objetivo do projeto é gerar dois aplicativos instaláveis:
+- **Android:** APK arm64 para celulares compatíveis.
+- **Windows:** executável para PCs 64 bits.
 
-A aventura é uma plataforma 3D de exploração lateral. O personagem Nero percorre ruínas subterrâneas, encontra seis focos de luz, ativa pontos de salvamento, supera criaturas fantásticas e chega ao Guardião do Eclipse.
+## A aventura
 
-### Recursos presentes na base nativa
+Nero atravessa ruínas subterrâneas onde a luz está desaparecendo. Explore quatro regiões, encontre seis focos luminosos, ative pontos de salvamento, enfrente criaturas e alcance o Guardião do Eclipse.
 
-- Personagem e criaturas montados com malhas 3D criadas por código.
-- Cenários com cavernas, colunas, arcos, cristais, cogumelos luminosos e plataformas.
+## O que já existe no projeto
+
+- Personagem Nero, inimigos, itens e chefe montados com geometria 3D criada por código.
+- Caverna com plataformas, colunas, arcos, cristais, cogumelos e luzes.
 - Movimento lateral, salto duplo, esquiva e pulso de ressonância.
-- Fragmentos colecionáveis, pontos de salvamento e progresso local.
-- Guardião final, barra de progresso e telas de início, pausa, derrota e conclusão.
-- Interface e botões de toque para Android; teclado no PC.
+- Seis fragmentos colecionáveis, checkpoints e salvamento local.
+- Interface de início, pausa, derrota e conclusão.
+- Botões de toque no Android e teclado no Windows.
+- Ícone vetorial original aplicado à configuração do aplicativo.
 
 ## Controles
 
@@ -29,20 +34,23 @@ A aventura é uma plataforma 3D de exploração lateral. O personagem Nero perco
 | Esquiva | ➤ | K |
 | Pausar | botão Ⅱ | Esc ou P |
 
-## Arquivos principais
+## Estrutura
 
-- project.godot: configuração do aplicativo Godot.
-- scenes/main.tscn: cena inicial.
-- scripts/game.gd: jogo, modelos 3D procedurais, controles e interface.
-- export_presets.cfg: presets Android e Windows.
-- .github/workflows/build-native.yml: automação para montar os dois aplicativos.
+- `project.godot`: configuração do jogo e identidade do aplicativo.
+- `icon.svg`: símbolo vetorial do Eclipse.
+- `scenes/main.tscn`: cena inicial.
+- `scripts/game.gd`: mundo, modelos 3D, controles e interface.
+- `export_presets.cfg`: exportação Android e Windows.
+- `.github/workflows/build-native.yml`: automação de compilação.
 
-## Como obter os aplicativos
+## Compilação
 
-Cada envio para a branch main inicia uma compilação pelo GitHub Actions. Quando ela terminar, a execução disponibiliza dois artefatos: **Eclipse-Android-APK** e **Eclipse-Windows**.
+O GitHub Actions tenta gerar:
+- `Eclipse-Android-APK`
+- `Eclipse-Windows`
 
-O APK é uma compilação de teste assinada para instalação direta. Para publicar na Google Play, é necessário gerar um Android App Bundle (AAB), assinar com uma chave privada de lançamento e concluir o cadastro e as etapas da loja. A chave privada não deve ser colocada neste repositório.
+Os arquivos só estarão disponíveis para instalação depois que a compilação terminar com sucesso. O projeto ainda precisa passar por validação real no Android e no Windows; não considere uma compilação iniciada como prova de que o jogo já está pronto.
 
 ## Versão
 
-0.2.0 — primeira migração para a base nativa Godot 4.8.
+**0.3.0** — nova identidade, ícone vetorial e nome final do jogo.
