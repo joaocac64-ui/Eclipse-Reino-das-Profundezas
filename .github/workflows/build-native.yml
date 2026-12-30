@@ -1,4 +1,4 @@
-name: Criar aplicativos do Eclipse
+name: Criar APK do Eclipse
 
 on:
   push:
@@ -9,22 +9,9 @@ permissions:
   contents: read
 
 jobs:
-  export:
-    name: Exportar ${{ matrix.label }}
+  android:
+    name: Gerar APK Android arm64
     runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - preset: "Android arm64"
-            label: "Android APK"
-            artifact: "Eclipse-Android-APK"
-            debug: "true"
-          - preset: "Windows Desktop"
-            label: "Windows"
-            artifact: "Eclipse-Windows"
-            debug: "false"
-
     steps:
       - name: Baixar o projeto
         uses: actions/checkout@v4
@@ -33,17 +20,17 @@ jobs:
         id: build
         uses: mlm-games/godot-build-action@v1.3.1
         with:
-          EXPORT_PRESET_NAME: ${{ matrix.preset }}
+          EXPORT_PRESET_NAME: "Android arm64"
           GODOT_VER: "4.8-stable"
-          DEBUG_MODE: ${{ matrix.debug }}
+          DEBUG_MODE: "false"
           EXPORT_DIR: builds
-          IMPORT_TIMEOUT: "30"
+          IMPORT_TIMEOUT: "60"
           VERBOSE_IMPORT: "true"
 
-      - name: Guardar o aplicativo pronto
+      - name: Guardar o APK pronto
         uses: actions/upload-artifact@v4
         with:
-          name: ${{ matrix.artifact }}
+          name: Eclipse-Android-APK
           path: ${{ steps.build.outputs.build }}
           if-no-files-found: error
           retention-days: 14
