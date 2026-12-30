@@ -454,7 +454,7 @@ func _build_ui() -> void:
 	layer.add_child(ui_root)
 
 	var brand := Label.new()
-	brand.text = "E C L I P S E\nREINO DAS PROFUNDEZAS"
+	brand.text = "E C L I P S E\nO ÚLTIMO FOCO"
 	brand.position = Vector2(22, 16)
 	brand.add_theme_font_size_override("font_size", 15)
 	brand.add_theme_color_override("font_color", Color("eee8ff"))
@@ -682,7 +682,7 @@ func _show_menu(mode: String) -> void:
 	match mode:
 		"start":
 			menu_title.text = "ECLIPSE"
-			menu_body.text = "O Reino das Profundezas perdeu sua luz. Explore as ruínas, encontre os seis focos luminosos e descubra o que desperta no santuário."
+			menu_body.text = "A última luz está desaparecendo. Atravesse ruínas esquecidas, reúna os seis focos e descubra o segredo que dorme no coração do Eclipse."
 			menu_primary.text = "COMEÇAR A JORNADA"
 			menu_secondary.visible = false
 		"pause":
