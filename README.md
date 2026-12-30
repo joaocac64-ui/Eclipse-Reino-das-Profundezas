@@ -1,56 +1,34 @@
 # ECLIPSE: O Último Foco
 
-<p align="center">
-  <img src="icon.svg" alt="Símbolo do Eclipse" width="180">
-</p>
+**ECLIPSE: O Último Foco** é uma aventura original de exploração e combate em 3D, desenvolvida na Godot 4.8. O projeto será entregue como aplicativo Android instalável (APK), sem versão de navegador ou de PC.
 
-**ECLIPSE: O Último Foco** é uma aventura original de plataforma e exploração 3D, feita na Godot 4.8. O projeto é nativo: não depende de navegador.
+## Direção do jogo
 
-O objetivo do projeto é gerar dois aplicativos instaláveis:
-- **Android:** APK arm64 para celulares compatíveis.
-- **Windows:** executável para PCs 64 bits.
+A proposta é uma aventura 3D de fantasia sombria com identidade própria: ruínas antigas, cavernas enormes, iluminação atmosférica, cristais luminosos, personagens com silhuetas marcantes e combate responsivo. A intenção é fugir de visual 8-bit, pixel art ou plataforma infantil.
 
-## A aventura
+## Conteúdo atual do protótipo
 
-Nero atravessa ruínas subterrâneas onde a luz está desaparecendo. Explore quatro regiões, encontre seis focos luminosos, ative pontos de salvamento, enfrente criaturas e alcance o Guardião do Eclipse.
-
-## O que já existe no projeto
-
-- Personagem Nero, inimigos, itens e chefe montados com geometria 3D criada por código.
-- Caverna com plataformas, colunas, arcos, cristais, cogumelos e luzes.
-- Movimento lateral, salto duplo, esquiva e pulso de ressonância.
-- Seis fragmentos colecionáveis, checkpoints e salvamento local.
-- Interface de início, pausa, derrota e conclusão.
-- Botões de toque no Android e teclado no Windows.
-- Ícone vetorial original aplicado à configuração do aplicativo.
-
-## Controles
-
-| Ação | Android | PC |
-|---|---|---|
-| Mover | ◀ ▶ | A / D ou setas |
-| Saltar / salto duplo | ↑ | Espaço, W ou ↑ |
-| Pulso de luz | ✦ | J ou F |
-| Esquiva | ➤ | K |
-| Pausar | botão Ⅱ | Esc ou P |
+- Nero, inimigos, itens e chefe construídos com geometria 3D procedural.
+- Caverna com plataformas, colunas, arcos, cristais, cogumelos e iluminação.
+- Movimento, salto duplo, esquiva e pulso de ressonância.
+- Fragmentos colecionáveis, checkpoints e salvamento local.
+- Telas de início, pausa, derrota e conclusão.
+- Controles por toque para celular.
+- Ícone vetorial original do Eclipse.
 
 ## Estrutura
 
-- `project.godot`: configuração do jogo e identidade do aplicativo.
-- `icon.svg`: símbolo vetorial do Eclipse.
+- `project.godot`: configuração e identidade.
+- `icon.svg`: ícone vetorial.
 - `scenes/main.tscn`: cena inicial.
-- `scripts/game.gd`: mundo, modelos 3D, controles e interface.
-- `export_presets.cfg`: exportação Android e Windows.
-- `.github/workflows/build-native.yml`: automação de compilação.
+- `scripts/game.gd`: mundo, modelos, controles e interface.
+- `export_presets.cfg`: exportação Android arm64.
+- `.github/workflows/build-native.yml`: compilação automática do APK.
 
-## Compilação
+## APK Android
 
-O GitHub Actions tenta gerar:
-- `Eclipse-Android-APK`
-- `Eclipse-Windows`
-
-Os arquivos só estarão disponíveis para instalação depois que a compilação terminar com sucesso. O projeto ainda precisa passar por validação real no Android e no Windows; não considere uma compilação iniciada como prova de que o jogo já está pronto.
+O GitHub Actions gera o artefato `Eclipse-Android-APK` quando a compilação termina com sucesso. O arquivo ainda precisa ser compilado e testado em um aparelho Android antes de ser considerado pronto para distribuição.
 
 ## Versão
 
-**0.3.0** — nova identidade, ícone vetorial e nome final do jogo.
+**0.4.0** — foco exclusivo em Android.
