@@ -150,16 +150,16 @@ func _sphere_mesh(radius: float) -> SphereMesh:
 	var shape := SphereMesh.new()
 	shape.radius = radius
 	shape.height = radius * 2.0
-	shape.radial_segments = 16
-	shape.rings = 10
+	shape.radial_segments = 32
+	shape.rings = 20
 	return shape
 
 func _torus_mesh(inner: float, outer: float) -> TorusMesh:
 	var shape := TorusMesh.new()
 	shape.inner_radius = inner
 	shape.outer_radius = outer
-	shape.rings = 24
-	shape.ring_segments = 8
+	shape.rings = 48
+	shape.ring_segments = 12
 	return shape
 
 func _cylinder_mesh(bottom: float, top: float, height: float) -> CylinderMesh:
@@ -167,7 +167,7 @@ func _cylinder_mesh(bottom: float, top: float, height: float) -> CylinderMesh:
 	shape.bottom_radius = bottom
 	shape.top_radius = top
 	shape.height = height
-	shape.radial_segments = 8
+	shape.radial_segments = 24
 	return shape
 
 func _build_environment() -> void:
@@ -177,7 +177,15 @@ func _build_environment() -> void:
 	environment.background_color = Color("090b18")
 	environment.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
 	environment.ambient_light_color = Color("77739f")
-	environment.ambient_light_energy = 0.78
+	environment.ambient_light_energy = 0.92
+	environment.glow_enabled = true
+	environment.glow_intensity = 0.72
+	environment.glow_strength = 1.15
+	environment.glow_bloom = 0.08
+	environment.glow_hdr_threshold = 0.82
+	environment.fog_enabled = true
+	environment.fog_light_color = Color("252442")
+	environment.fog_density = 0.012
 	environment.tonemap_mode = Environment.TONE_MAPPER_FILMIC
 	environment_node.environment = environment
 	add_child(environment_node)
@@ -185,14 +193,14 @@ func _build_environment() -> void:
 	var moon := DirectionalLight3D.new()
 	moon.rotation_degrees = Vector3(-48.0, -28.0, 0.0)
 	moon.light_color = Color("b7c9ff")
-	moon.light_energy = 1.25
+	moon.light_energy = 1.45
 	moon.shadow_enabled = true
 	add_child(moon)
 
 	var fill := OmniLight3D.new()
 	fill.position = Vector3(12, 8, 1)
 	fill.light_color = Color("7555c8")
-	fill.light_energy = 2.4
+	fill.light_energy = 2.8
 	fill.omni_range = 42.0
 	add_child(fill)
 
@@ -438,7 +446,7 @@ func _build_camera() -> void:
 	camera = Camera3D.new()
 	camera.name = "GameCamera"
 	camera.position = Vector3(0, 5.5, 18.0)
-	camera.fov = 48.0
+	camera.fov = 44.0
 	camera.current = true
 	add_child(camera)
 	camera.look_at(Vector3(0, 2.2, 0), Vector3.UP)
@@ -865,7 +873,7 @@ func _process(delta: float) -> void:
 		var desired_x := clampf(player.position.x + 3.1, -1.0, 101.0)
 		var desired_y := 5.5 if not portrait else 5.8
 		camera.position = camera.position.lerp(Vector3(desired_x, desired_y + player.position.y * 0.14, 18.0 if not portrait else 22.0), minf(1.0, delta * 3.0))
-		camera.fov = 48.0 if not portrait else 54.0
+		camera.fov = 44.0 if not portrait else 51.0
 		camera.look_at(Vector3(camera.position.x - 1.1, 2.15, 0), Vector3.UP)
 
 	if is_instance_valid(hero_visual) and is_instance_valid(player):
