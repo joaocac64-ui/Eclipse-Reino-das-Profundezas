@@ -1,42 +1,48 @@
 # Eclipse — Reino das Profundezas
 
-**Eclipse** é um jogo original de plataforma e exploração 3D em uma região subterrânea. O cenário, o protagonista, os inimigos, os cristais, a arma e o Guardião são montados com geometria 3D diretamente no JavaScript. O projeto não depende de modelos 3D baixados de bibliotecas de assets.
+**Eclipse é um projeto de jogo nativo 3D**, feito na Godot 4.8. A versão principal não é um site nem depende de navegador.
 
-## O que já está no protótipo
+O projeto gera dois aplicativos separados:
+- **Android:** APK arm64 para instalar e testar em celulares compatíveis.
+- **Windows:** executável para PC 64 bits.
 
-- Quatro regiões com ambientes de cavernas, ruínas, cristais, raízes, colunas e arcos.
-- Protagonista original e arma flutuante **Sino de Ressonância**.
-- Criaturas com patrulha, dano e animações simples.
-- Salto duplo, esquiva temporária e combate.
-- Seis luzes colecionáveis e dois pontos de salvamento.
-- Guardião do Eclipse como desafio final, com barra de vida e projéteis.
-- Menu inicial, pausa, derrota e vitória.
-- Salvamento local do ponto de controle e das luzes encontradas neste aparelho.
-- Controles de toque para celular e teclado para computador.
+## O jogo
+
+A aventura é uma plataforma 3D de exploração lateral. O personagem Nero percorre ruínas subterrâneas, encontra seis focos de luz, ativa pontos de salvamento, supera criaturas fantásticas e chega ao Guardião do Eclipse.
+
+### Recursos presentes na base nativa
+
+- Personagem e criaturas montados com malhas 3D criadas por código.
+- Cenários com cavernas, colunas, arcos, cristais, cogumelos luminosos e plataformas.
+- Movimento lateral, salto duplo, esquiva e pulso de ressonância.
+- Fragmentos colecionáveis, pontos de salvamento e progresso local.
+- Guardião final, barra de progresso e telas de início, pausa, derrota e conclusão.
+- Interface e botões de toque para Android; teclado no PC.
 
 ## Controles
 
-| Ação | Teclado | Celular |
+| Ação | Android | PC |
 |---|---|---|
-| Mover | A / D ou ← / → | Botões ◀ e ▶ |
-| Pular / salto duplo | Espaço, W ou ↑ | Botão ↑ (toque duas vezes) |
-| Atacar | J ou F | Botão ✦ |
-| Esquivar | K ou Shift | Botão ➤ |
-| Pausar | Esc ou P | Botão PAUSAR |
+| Mover | ◀ ▶ | A / D ou setas |
+| Saltar / salto duplo | ↑ | Espaço, W ou ↑ |
+| Pulso de luz | ✦ | J ou F |
+| Esquiva | ➤ | K |
+| Pausar | botão Ⅱ | Esc ou P |
 
-## Executar
+## Arquivos principais
 
-Abra o projeto em um servidor web estático. O Three.js 0.170.0 é carregado pelo CDN do jsDelivr, então a primeira abertura precisa de conexão com a internet. Os modelos e cenários 3D são gerados pelo próprio código do jogo.
+- project.godot: configuração do aplicativo Godot.
+- scenes/main.tscn: cena inicial.
+- scripts/game.gd: jogo, modelos 3D procedurais, controles e interface.
+- export_presets.cfg: presets Android e Windows.
+- .github/workflows/build-native.yml: automação para montar os dois aplicativos.
 
-## Publicar com GitHub Pages
+## Como obter os aplicativos
 
-1. Abra **Settings → Pages** neste repositório.
-2. Em **Build and deployment**, escolha **Deploy from a branch**.
-3. Selecione a branch **main** e a pasta **/(root)**.
-4. Salve. O GitHub mostrará o endereço público quando a publicação terminar.
+Cada envio para a branch main inicia uma compilação pelo GitHub Actions. Quando ela terminar, a execução disponibiliza dois artefatos: **Eclipse-Android-APK** e **Eclipse-Windows**.
 
-## Tecnologias
+O APK é uma compilação de teste assinada para instalação direta. Para publicar na Google Play, é necessário gerar um Android App Bundle (AAB), assinar com uma chave privada de lançamento e concluir o cadastro e as etapas da loja. A chave privada não deve ser colocada neste repositório.
 
-- HTML, CSS e JavaScript
-- Three.js 0.170.0
-- Geometria procedural e materiais 3D
+## Versão
+
+0.2.0 — primeira migração para a base nativa Godot 4.8.
