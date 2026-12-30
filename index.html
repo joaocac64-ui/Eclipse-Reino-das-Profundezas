@@ -147,8 +147,8 @@ function addPlatform(x,top,width,depth=4){
  }
 }
 addFloor(-12,18);addFloor(22,48);addFloor(52,76);addFloor(80,108);
-addPlatform(11,2.0,5);addPlatform(28,1.8,5);addPlatform(43,2.1,5);
-addPlatform(58,2.2,5);addPlatform(68,3.6,4);addPlatform(84,2.0,5);addPlatform(97,2.5,5);
+addPlatform(11,2.0,5);addPlatform(19.7,1.18,3.7);addPlatform(28,1.8,5);addPlatform(43,2.1,5);
+addPlatform(49.8,1.22,3.7);addPlatform(58,2.2,5);addPlatform(68,3.6,4);addPlatform(78,1.18,3.7);addPlatform(84,2.0,5);addPlatform(97,2.5,5);
 
 // Geometria ambiental 3D: cavernas, colunas, arcos, raízes e cristais.
 const back=makeMesh(new THREE.PlaneGeometry(150,38),new THREE.MeshBasicMaterial({color:0x101326}));
@@ -292,7 +292,7 @@ for(let i=0;i<pickupPositions.length;i++){
  const outer=makeMesh(new THREE.OctahedronGeometry(.3),M.teal,g);
  const inner=makeMesh(new THREE.TorusGeometry(.42,.035,7,20),M.gold,g);inner.rotation.x=Math.PI/2;
  const light=new THREE.PointLight(0x70e8da,1.2,4);g.add(light);light.position.z=0;
- g.position.set(p.x,p.y,-.1);scene.add(g);pickups.push({group:g,got:false,phase:i});
+ g.position.set(p.x,p.y,-.1);scene.add(g);pickups.push({group:g,got:false,phase:i,baseY:p.y});
 }
 
 // Partículas curtas para impacto e coleta.
@@ -309,9 +309,12 @@ function disposeObject(obj){scene.remove(obj);obj.traverse?.(n=>{if(n.geometry)n
 const state={
  x:-8,y:0,vx:0,vy:0,ground:true,jumps:0,face:1,hp:5,lights:0,
  attack:0,attackCooldown:0,attackId:0,dash:0,dashCooldown:0,inv:0,
- checkpoint:-8,started:false,paused:false,ended:false,time:0,shake:0
+ checkpoint:-8,started:false,paused:false,ended:false,time:0,shake:0,zone:-1
 };
 const input={left:false,right:false};
+const SAVE_KEY='eclipse-profundezas-save-v1';
+function saveProgress(){try{localStorage.setItem(SAVE_KEY,JSON.stringify({checkpoint:state.checkpoint,lights:state.lights,collected:pickups.map(p=>p.got)}));}catch(e){}}
+function loadProgress(){try{const raw=localStorage.getItem(SAVE_KEY);if(!raw)return;const saved=JSON.parse(raw);if(!saved||typeof saved!=='object')return;state.checkpoint=THREE.MathUtils.clamp(Number(saved.checkpoint)||-8,-8,73);state.x=state.checkpoint;pickups.forEach((p,i)=>{p.got=!!(saved.collected&&saved.collected[i]);p.group.visible=!p.got;});state.lights=pickups.filter(p=>p.got).length;hero.group.position.set(state.x,0,0);}catch(e){}}
 function updateHud(){
  healthEl.innerHTML='';
  for(let i=0;i<5;i++){const h=document.createElement('i');h.className='heart'+(i>=state.hp?' off':'');healthEl.append(h);}
@@ -349,7 +352,8 @@ function startGame(){
  state.started=true;state.paused=false;overlay.classList.add('hidden');toast('A jornada começou!');
 }
 function resetGame(){
- state.x=-8;state.y=0;state.vx=0;state.vy=0;state.hp=5;state.lights=0;state.checkpoint=-8;state.jumps=0;
+ state.x=-8;state.y=0;state.vx=0;state.vy=0;state.hp=5;state.lights=0;state.checkpoint=-8;state.jumps=0;state.zone=-1;
+ try{localStorage.removeItem(SAVE_KEY);}catch(e){}
  state.attack=0;state.attackCooldown=0;state.dash=0;state.dashCooldown=0;state.inv=0;state.ended=false;state.time=0;
  enemies.forEach((e,i)=>{e.alive=true;e.hp=e.type==='brute'?3:2;e.group.visible=true;e.group.position.x=[7,32,57,74,88][i];});
  pickups.forEach(p=>{p.got=false;p.group.visible=true;});
@@ -468,7 +472,7 @@ function updatePhysics(dt){
  state.vy-=24*dt;state.y+=state.vy*dt;state.ground=false;
  if(state.vy<=0){
   for(const s of world.solids){
-   if(state.x>.0+s.min-.37&&state.x<s.max+.37&&oldY>=s.top-.12&&state.y<=s.top){
+   if(state.x>s.min-.37&&state.x<s.max+.37&&oldY>=s.top-.12&&state.y<=s.top){
     state.y=s.top;state.vy=0;state.ground=true;state.jumps=0;
    }
   }
@@ -481,7 +485,7 @@ function updatePhysics(dt){
  state.inv=Math.max(0,state.inv-dt);
  if(state.shake>0)state.shake=Math.max(0,state.shake-dt);
  for(const cp of world.checkpoints){
-  if(state.x>cp&&state.checkpoint<cp){state.checkpoint=cp+1;toast('Ponto de luz ativado!');playSound(740,.18);}
+  if(state.x>cp&&state.checkpoint<cp){state.checkpoint=cp+1;toast('Ponto de luz ativado!');saveProgress();playSound(740,.18);}
  }
 }
 function updateEnemies(dt){
@@ -506,8 +510,8 @@ function updateBoss(dt){
  boss.group.rotation.z=Math.sin(state.time*1.8)*.045;
  boss.attackTimer-=dt;
  if(boss.attackTimer<=0){
-  boss.attackTimer=2.6;const d=state.x<boss.group.position.x?-1:1;
-  makeProjectile(boss.group.position.x-d*1.2,1.1,d*-1);
+  boss.attackTimer=2.6;const dir=state.x<boss.group.position.x?-1:1;
+  makeProjectile(boss.group.position.x+dir*1.2,1.1,dir);
   boss.group.rotation.z=d*.24;toast('Cuidado com a onda do Guardião!');
  }
  if(boss.hitFlash>0){boss.hitFlash-=dt;boss.group.scale.setScalar(1.06);}else boss.group.scale.setScalar(1);
@@ -523,9 +527,9 @@ function updateProjectiles(dt){
 function updatePickups(dt){
  for(const p of pickups){
   if(p.got)continue;
-  p.group.rotation.y+=dt*1.7;p.group.position.y=p.group.position.y+Math.sin(state.time*2.3+p.phase)*dt*.14;
+  p.group.rotation.y+=dt*1.7;p.group.position.y=p.baseY+Math.sin(state.time*2.3+p.phase)*.14;
   if(Math.abs(p.group.position.x-state.x)<.82&&Math.abs(p.group.position.y-(state.y+1))<1.25){
-   p.got=true;p.group.visible=false;state.lights++;updateHud();burst(p.group.position.x,p.group.position.y,0x79e9df,18);toast('Luz perdida recuperada!');playSound(820,.2);
+   p.got=true;p.group.visible=false;state.lights++;saveProgress();updateHud();burst(p.group.position.x,p.group.position.y,0x79e9df,18);toast('Luz perdida recuperada!');playSound(820,.2);
   }
  }
 }
@@ -565,6 +569,8 @@ function updateWorld(dt){
  state.time+=dt;
  if(toastTimer>0){toastTimer-=dt;if(toastTimer<=0)toastEl.classList.remove('show');}
  updatePhysics(dt);updateEnemies(dt);updateBoss(dt);updateProjectiles(dt);updatePickups(dt);updateParticles(dt);animateHero(dt);updateCamera(dt);
+ const zone=state.x<22?0:state.x<52?1:state.x<80?2:3;
+ if(zone!==state.zone){state.zone=zone;toast(['Entrada das Ruínas','Passagem dos Ecos','Jardim Submerso','Santuário do Guardião'][zone]);}
 }
 const clock=new THREE.Clock();
 function loop(){
@@ -574,7 +580,7 @@ function loop(){
  else {state.time+=dt*.25;hero.weapon.rotation.y+=dt*.15;}
  renderer.render(scene,camera);
 }
-updateHud();loop();
+loadProgress();updateHud();loop();
 
 addEventListener('resize',()=>{
  camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();
