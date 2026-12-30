@@ -1,7 +1,8 @@
 [application]
-config/name="Eclipse — Reino das Profundezas"
-config/description="Aventura original de plataforma e exploração 3D."
-config/version="0.2.0"
+config/name="ECLIPSE: O Último Foco"
+config/description="Uma aventura 3D pelas ruínas esquecidas, onde a luz ainda resiste."
+config/icon="res://icon.svg"
+config/version="0.3.0"
 run/main_scene="res://scenes/main.tscn"
 
 [display]
